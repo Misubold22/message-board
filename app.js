@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const indexRouter = require("./routes/indexRouter");
 const formRouter = require("./routes/formRouter");
+const messageRouter = require("./routes/messageRouter");
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -11,6 +12,7 @@ app.set("view engine", "ejs");
 
 app.use("/", indexRouter);
 app.use("/new", formRouter);
+app.use("/message", messageRouter);
 
 const PORT = 3000;
 app.listen(PORT, (error) => {
