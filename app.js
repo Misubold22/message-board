@@ -22,8 +22,9 @@ app.use("/new", formRouter);
 app.use("/message", messageRouter);
 
 app.use((req, res, next) => {
-  res.status(404).render("404", {
+  res.status(404).render("error", {
     title: "404 - Page Not Found",
+    message: "The page you're looking for doesn't exist.",
   });
 });
 
