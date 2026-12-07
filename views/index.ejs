@@ -4,27 +4,47 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
     <title><%= title %></title>
 </head>
 <body>
-     <a href="/new">Add User</a>
-    <ul>
-
-
-<% messages.forEach((message)=> { %>
-    <li>
-        <h2><%= message.text %></h2>
-            <p><%= message.user %></p>
-              <p><%= message.added %></p>
-              
-    </li>
-   <a href="/message/<%= message.id %>">Open</a>
-    <hr />
-  
-<% }) %>
-
-
-
-    </ul>
+    <%- include('header'); -%>
+    <div class="rt-17__stage">
+        <div class="rt-17__grid">
+            <article class="rt-17__panel" aria-labelledby="rt-17-gb">
+                <a class="sign" href="/new">Sign the Guestbook!</a>
+                <ol class="rt-17__entries">
+                    <% messages.forEach((message)=> { %>
+                    <li class="rt-17__entry">
+                        <span class="rt-17__av" aria-hidden="true"> <%= getAcronym(message.user) %></span>
+                        <div class="rt-17__entry-b">
+                            <p class="rt-17__entry-m"><b><%= capitalizeFirstLetter(message.user) %></b> &middot; <%= formatDate(message.added) %>  <a class="open" href="/message/<%= message.id %>">Open</a> </p>
+                            <p class="rt-17__entry-t"><%= capitalizeFirstLetter(message.text)  %></p>
+                        </div>
+                    </li>
+                    <% }) %>
+                </ol>
+            </article>
+            <aside class="rt-17__side">
+                <div class="rt-17__panel rt-17__panel--tight">
+                    <h4 class="rt-17__panel-h">Hey there, fellow netizen! </h4>
+                    <p class="rt-17__counter-c">You've found my little piece of cyberspace. Feel free to look around, leave a message in my guestbook, and don't forget to bookmark this page!
+</p>
+                </div>
+                <div class="rt-17__panel rt-17__panel--tight">
+                    <h4 class="rt-17__panel-h">Best viewed with Netscape Navigator</h4>
+                    <p class="rt-17__badge">800 &times; 600 resolution & 256 colours</p>
+                    <p class="rt-17__counter-c">Optimized for maximum nostalgia. Powered by dial-up and good vibes.</p>
+                </div>
+                <div class="rt-17__panel rt-17__panel--tight">
+                    <h4 class="rt-17__panel-h">Visitors</h4>
+                    <div class="rt-17__counter" role="img" aria-label="Visitor count:0 0 0 1 9 9  7">
+                        <span>0</span><span>0</span><span>0</span><span>1</span><span>9</span><span>9</span><span>7</span>
+                    </div>
+                    <p class="rt-17__counter-c">since 11 August 1995</p>
+                </div>
+            </aside>
+        </div>
+    </div>
 </body>
 </html>

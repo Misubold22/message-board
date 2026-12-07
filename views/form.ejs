@@ -1,7 +1,35 @@
-<form method="POST" action="/new">
-  <label for="user">Enter Username:</label><br />
-  <input type="text" id="user" name="user" required /><br /><br />
-  <label for="message">Enter Message:</label><br />
-  <input type="text" id="message" name="message" required /><br /><br />
-  <input type="submit" value="Submit" />
-</form>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drop Us a Line</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Drop Us a Line!</h2>
+      <form class="form" method="POST" action="/new">
+        <div class="title">Leave a message for the next visitor!</div>
+        <label for="user">Enter Username:</label>
+        <input
+          placeholder="Your username"
+          type="text"
+          id="user"
+          name="user"
+          required
+          class="input"
+        />
+        <label for="message">Enter Message:</label>
+        <textarea
+          placeholder="Your message"
+          id="message"
+          name="message"
+          required
+        ></textarea>
+
+        <button value="Submit">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>

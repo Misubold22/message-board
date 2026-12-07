@@ -1,7 +1,30 @@
-<div class="card">
-  <ul class="message">
-    <li><p class="user">User: <%= user %></p></li>
-    <li><p class="text">Text: <%= text %></p></li>
-    <li><p class="created">Created on: <%= added %></p></li>
-  </ul>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drop Us a Line</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <%- include('header'); -%>
+    <div class="container">
+      <div class="rt-17__stage">
+        <article class="rt-17__panel" aria-labelledby="rt-17-gb">
+          <a class="sign" href="/">Back to the Guestbook!</a>
+          <ol class="rt-17__entries">
+            <li class="rt-17__entry">
+              <span class="rt-17__av" aria-hidden="true">AC</span>
+              <div class="rt-17__entry-b">
+                <p class="rt-17__entry-m">
+                  <b> <%= user %></b> &middot; <%= formatDate(added) %>
+                </p>
+                <p class="rt-17__entry-t"><%= text %></p>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </body>
+</html>
