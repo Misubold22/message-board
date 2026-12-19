@@ -16,9 +16,9 @@
                 <ol class="rt-17__entries">
                     <% messages.forEach((message)=> { %>
                     <li class="rt-17__entry">
-                        <span class="rt-17__av" aria-hidden="true"> <%= getAcronym(message.user) %></span>
+                        <span class="rt-17__av" aria-hidden="true"> <%= getAcronym(message.username) %></span>
                         <div class="rt-17__entry-b">
-                            <p class="rt-17__entry-m"><b><%= capitalizeFirstLetter(message.user) %></b> &middot; <%= formatDate(message.added) %>  <a class="open" href="/message/<%= message.id %>">Open</a> </p>
+                            <p class="rt-17__entry-m"><b><%= capitalizeFirstLetter(message.username) %></b> &middot; <%= formatDate(message.time_added) %>  <a class="open" href="/message/<%= message.id %>">Open</a> </p>
                             <p class="rt-17__entry-t"><%= capitalizeFirstLetter(message.text)  %></p>
                         </div>
                     </li>

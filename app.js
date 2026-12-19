@@ -37,10 +37,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, (error) => {
   if (error) {
     throw error;
   }
-  console.log(`Listening on port ${PORT}!`);
+  console.log(`Express app listening on port ${PORT}!`);
 });

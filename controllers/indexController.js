@@ -1,10 +1,15 @@
-const { getMessages } = require("../models/message");
+const db = require("../db/queries");
+
+async function usersListGet(req, res) {
+  const usernames = await db.getAllMessages();
+  console.log("Usernames: ", usernames);
+
+  res.render("index", {
+    title: "User list",
+    messages: usernames,
+  });
+}
 
 module.exports = {
-  get: (req, res) => {
-    res.render("index", {
-      title: "Mini Messageboard",
-      messages: getMessages(),
-    });
-  },
+  usersListGet,
 };
