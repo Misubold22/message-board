@@ -16,7 +16,7 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node --env-file=.env app.js",
+    "start": "node app.js",
     "dev": "node --watch --env-file=.env app.js",
     "db": "node --env-file=.env db/populatedb.js"
   },
